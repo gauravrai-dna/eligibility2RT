@@ -541,6 +541,13 @@ document.querySelectorAll('.count').forEach(el=>{const to=+el.dataset.to,dec=+el
   document.querySelectorAll(".js-register").forEach(a => {
     const url = new URL(PORTAL_URL);
     keep.forEach(k => incoming.has(k) && url.searchParams.set(k, incoming.get(k)));
+    // The portal only forwards utm_* to its GTM, so carry platform + landing page in UTMs (never overwrite existing ones).
+    const SRC = {google_ads:"google", microsoft_ads:"microsoft", meta_ads:"meta", tiktok_ads:"tiktok"}[window.CB1_TRAFFIC.traffic_platform];
+    if (SRC && !url.searchParams.get("utm_source")) {
+      url.searchParams.set("utm_source", SRC);
+      if (!url.searchParams.get("utm_medium")) url.searchParams.set("utm_medium", "cpc");
+    }
+    if (!url.searchParams.get("utm_content")) url.searchParams.set("utm_content", "eligibility_check");
     url.searchParams.set("traffic_platform", window.CB1_TRAFFIC.traffic_platform);
     url.searchParams.set("landing_page", "eligibility_check");
     a.href = url.toString();
