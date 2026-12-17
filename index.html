@@ -542,6 +542,7 @@ document.querySelectorAll('.count').forEach(el=>{const to=+el.dataset.to,dec=+el
     const url = new URL(PORTAL_URL);
     keep.forEach(k => incoming.has(k) && url.searchParams.set(k, incoming.get(k)));
     url.searchParams.set("traffic_platform", window.CB1_TRAFFIC.traffic_platform);
+    url.searchParams.set("landing_page", "eligibility_check");
     a.href = url.toString();
     a.rel = "noopener";
     a.addEventListener("click", () => dataLayer.push(Object.assign({
