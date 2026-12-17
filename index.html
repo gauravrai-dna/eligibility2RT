@@ -2,6 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  /* ---- Traffic platform detection (from the landing URL) ---- */
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var src = (p.get("utm_source") || "").toLowerCase();
+    var ref = document.referrer || "";
+    var platform =
+      (p.get("gclid") || p.get("gbraid") || p.get("wbraid")) ? "google_ads" :
+      p.get("msclkid") ? "microsoft_ads" :
+      p.get("ttclid") ? "tiktok_ads" :
+      p.get("fbclid") ? "meta_ads" :
+      /google|adwords/.test(src) ? "google_ads" :
+      /bing|microsoft/.test(src) ? "microsoft_ads" :
+      /tiktok/.test(src) ? "tiktok_ads" :
+      /facebook|instagram|meta|fb|ig/.test(src) ? "meta_ads" :
+      src ? src :
+      /google\.|bing\.|yahoo\.|duckduckgo\./.test(ref) ? "organic_search" :
+      /facebook\.|instagram\.|tiktok\.|t\.co|linkedin\./.test(ref) ? "organic_social" :
+      ref ? "referral" : "direct";
+    // Keep the first platform seen in this visit
+    try { var s = sessionStorage.getItem("cb1_platform"); if (s && platform === "direct") platform = s; else sessionStorage.setItem("cb1_platform", platform); } catch(e) {}
+    window.CB1_TRAFFIC = {
+      traffic_platform: platform,
+      utm_source: p.get("utm_source") || "", utm_medium: p.get("utm_medium") || "",
+      utm_campaign: p.get("utm_campaign") || "", utm_content: p.get("utm_content") || "", utm_term: p.get("utm_term") || ""
+    };
+    dataLayer.push(Object.assign({ event: "landing_view", page_type: "eligibility_check_landing" }, window.CB1_TRAFFIC));
+  })();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MVLDX686');</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CB1 Medical | Private Clinical Consultations</title>
 <meta name="description" content="CB1 Medical: private clinical consultations with UK-registered specialists. Meet our clinician, hear from patients and check your eligibility online.">
@@ -233,13 +271,16 @@ footer h4{font-family:'Josefin Sans',sans-serif;font-size:1.25rem;font-weight:50
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MVLDX686" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header>
   <div class="container nav">
     <a href="https://cb1medical.com/"><img src="assets/cb1-logo.svg" alt="CB1 Medical"></a>
     <div class="nav-right">
       <a class="nav-phone" href="tel:01162731233"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>0116 273 1233</a>
-      <a class="btn btn-sm" href="https://patient.cb1medical.com/login">Check Your Eligibility</a>
+      <a class="btn btn-sm js-register" data-cta="nav" href="https://patient.cb1medical.com/login">Check Your Eligibility</a>
     </div>
   </div>
 </header>
@@ -254,7 +295,7 @@ footer h4{font-family:'Josefin Sans',sans-serif;font-size:1.25rem;font-weight:50
         <a href="#reviews" class="hr-item"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.7-2.1 5-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s.9 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg><strong>4.5</strong><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="hr-sub">1,028 Google reviews</span></a>
         <a href="#reviews" class="hr-item"><span class="tp-logo"><span class="tp-star">&#9733;</span> Trustpilot</span><span class="tp-stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></span><span class="hr-sub">Rated Excellent</span></a>
       </div>
-      <a class="btn btn-outline" href="https://patient.cb1medical.com/login">Find out if you're eligible</a>
+      <a class="btn btn-outline js-register" data-cta="hero" href="https://patient.cb1medical.com/login">Find out if you're eligible</a>
     </div>
     <div class="hero-bottom">
       <div>
@@ -278,7 +319,7 @@ END HERO -->
     <div>
       <h2 class="sec-title">Meet Simon, CB1 Medical Clinician</h2>
       <p class="lead">Hear from Simon, one of the clinicians at CB1 Medical, a CQC-registered private clinic offering online consultations with UK-registered specialists.</p>
-      <a class="btn" href="https://patient.cb1medical.com/login">Check Your Eligibility</a>
+      <a class="btn js-register" data-cta="video" href="https://patient.cb1medical.com/login">Check Your Eligibility</a>
     </div>
   </div>
 </section>
@@ -309,7 +350,7 @@ END HERO -->
         <a class="trust-link" href="mailto:enquiries@cb1medical.com?subject=Patient%20Participation%20Group">Join our PPG &rarr;</a>
       </div>
     </div>
-    <a class="btn" href="https://patient.cb1medical.com/login">Check Your Eligibility</a>
+    <a class="btn js-register" data-cta="trust" href="https://patient.cb1medical.com/login">Check Your Eligibility</a>
   </div>
 </section>
 
@@ -344,7 +385,7 @@ END HERO -->
       <div class="video-card"><div class="ratio"><iframe src="https://player.vimeo.com/video/921148303?badge=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" title="CB1 Medical patient testimonial 1" loading="lazy"></iframe></div></div>
       <div class="video-card"><div class="ratio"><iframe src="https://player.vimeo.com/video/954005554?badge=0&autopause=0&player_id=0&app_id=58479" allow="autoplay; fullscreen; picture-in-picture; clipboard-write" title="CB1 Medical patient testimonial 2" loading="lazy"></iframe></div></div>
     </div>
-    <a class="btn" href="https://patient.cb1medical.com/login">Check Your Eligibility</a>
+    <a class="btn js-register" data-cta="testimonials" href="https://patient.cb1medical.com/login">Check Your Eligibility</a>
   </div>
 </section>
 
@@ -396,7 +437,7 @@ END HERO -->
       <div class="price feature"><h3>Follow-ups &amp; Ongoing Care</h3><div class="amt">FREE</div><p>All follow-up appointments and clinical care, free for life.</p></div>
       <div class="price"><h3>Veterans &amp; Clinic Switchers</h3><div class="amt">FREE</div><p>Your initial consultation is on us.</p></div>
     </div>
-    <a class="btn btn-ghost" href="https://patient.cb1medical.com/login">Check Your Eligibility</a>
+    <a class="btn btn-ghost js-register" data-cta="pricing" href="https://patient.cb1medical.com/login">Check Your Eligibility</a>
   </div>
 </section>
 END PRICING -->
@@ -416,7 +457,7 @@ END PRICING -->
       <details><summary>Are there any other costs?</summary><p>Your specialist will explain any further costs clearly before you decide to go ahead. Follow-up appointments are free.</p></details>
       <details><summary>How is my prescription delivered?</summary><p>Your prescription is dispensed by a registered UK pharmacy and delivered discreetly to your home by tracked courier.</p></details>
     </div>
-    <div class="center"><a class="btn" href="https://patient.cb1medical.com/login">Check Your Eligibility</a></div>
+    <div class="center"><a class="btn js-register" data-cta="faq" href="https://patient.cb1medical.com/login">Check Your Eligibility</a></div>
   </div>
 </section>
 
@@ -425,7 +466,7 @@ END PRICING -->
   <div class="container">
     <h2>Start your<br>journey today</h2>
     <p>Complete our short online questionnaire and register online as a new patient today.</p>
-    <a class="btn btn-outline" href="https://patient.cb1medical.com/login">Find out if you're eligible</a>
+    <a class="btn btn-outline js-register" data-cta="final-band" href="https://patient.cb1medical.com/login">Find out if you're eligible</a>
   </div>
 </section>
 
@@ -459,7 +500,7 @@ END PRICING -->
     </div>
   </div>
 </footer>
-<a class="elig-pop" href="https://patient.cb1medical.com/login" aria-label="Find out if you're eligible"><span class="ep-msg">Find out if you&rsquo;re eligible</span></a>
+<a class="elig-pop js-register" data-cta="mobile-sticky" href="https://patient.cb1medical.com/login" aria-label="Find out if you're eligible"><span class="ep-msg">Find out if you&rsquo;re eligible</span></a>
 <a class="wa" href="https://wa.me/441162731233" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg></a>
 
 
@@ -492,6 +533,21 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
 </script>
 <script>
 document.querySelectorAll('.count').forEach(el=>{const to=+el.dataset.to,dec=+el.dataset.dec;const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const t0=performance.now();(function f(now){const p=Math.min((now-t0)/1400,1),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(f)})(t0)});io.observe(el)});
+</script>
+<script>
+  const PORTAL_URL = "https://patient.cb1medical.com/login";
+  const incoming = new URLSearchParams(location.search);
+  const keep = ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","msclkid","ttclid","fbclid"];
+  document.querySelectorAll(".js-register").forEach(a => {
+    const url = new URL(PORTAL_URL);
+    keep.forEach(k => incoming.has(k) && url.searchParams.set(k, incoming.get(k)));
+    url.searchParams.set("traffic_platform", window.CB1_TRAFFIC.traffic_platform);
+    a.href = url.toString();
+    a.rel = "noopener";
+    a.addEventListener("click", () => dataLayer.push(Object.assign({
+      event: "cta_click", cta_location: a.dataset.cta, link_url: a.href, link_domain: "patient.cb1medical.com"
+    }, window.CB1_TRAFFIC)));
+  });
 </script>
 </body>
 </html>
